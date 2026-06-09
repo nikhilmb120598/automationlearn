@@ -1,0 +1,30 @@
+from selenium import webdriver
+from selenium.webdriver.chrome.service import Service
+from selenium.webdriver.common.by import By
+
+service = Service(executable_path="chromedriver.exe")  # Path to your chromedriver
+
+driver = webdriver.Chrome(service=service)
+
+driver.maximize_window()
+# input("Press Enter to close browser...")
+# driver.get("https://www.flipkart.com/")
+driver.get("https://opensource-demo.orangehrmlive.com/web/index.php/auth/login")
+
+driver.implicitly_wait(20)
+driver.find_element(By.NAME,"username").send_keys("ADMIN")
+driver.implicitly_wait(5)
+driver.find_element(By.NAME,"password").send_keys("admin123")
+driver.implicitly_wait(5)
+driver.find_element(By.NAME,"Login").click()
+driver.implicitly_wait(5)
+
+actual_title=driver.title
+exp_titel="OrangeHRM"
+if actual_title==exp_titel:
+    print("title matched")
+else:
+    print("title not matched")
+
+# print(driver.title)
+# driver.quit()
