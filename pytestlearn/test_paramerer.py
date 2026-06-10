@@ -21,4 +21,5 @@ class Testparam:
         time.sleep(3)
         self.status=self.driver.find_element(By.XPATH,"//h6[@class='oxd-text oxd-text--h6 oxd-topbar-header-breadcrumb-module']")
         assert self.status
-        
+        time.sleep(5)
+        self.driver.close()
